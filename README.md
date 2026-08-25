@@ -1,13 +1,15 @@
 # 🤖 InterviewAI — Smart Technical Mock Interview & Coding Coach
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-22c55e?style=for-the-badge&logo=github&logoColor=white)](https://preyal2.github.io/ai-interview-coach/)
 [![React](https://img.shields.io/badge/React-18.3-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-6.1-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Gemini API](https://img.shields.io/badge/Google_Gemini-API-8E75FF?style=for-the-badge&logo=google&logoColor=white)](https://ai.google.dev/)
-[![Netlify Ready](https://img.shields.io/badge/Deploy-Netlify-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://www.netlify.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
 > **InterviewAI** is an intelligent, full-stack mock interview and coding preparation platform designed to help engineers master FAANG and Tier-1 technical interviews. Features multi-domain interview tracks, live code sandbox execution, speech interaction, and granular AI evaluation scorecards.
+
+🔗 **Live Application (GitHub Pages)**: [https://preyal2.github.io/ai-interview-coach/](https://preyal2.github.io/ai-interview-coach/)
 
 ---
 
@@ -36,8 +38,7 @@
 | **AI Integration** | [Google Gemini 1.5/2.0 Flash API](https://ai.google.dev/) |
 | **Icons & UI** | [Lucide React](https://lucide.dev/), Canvas Confetti |
 | **Voice / Audio** | Native Web Speech API (`SpeechSynthesis`, `webkitSpeechRecognition`) |
-| **Architecture** | Client-Side SPA with LocalStorage state persistence |
-| **Deployment** | [Netlify](https://www.netlify.com/) / [Vercel](https://vercel.com/) |
+| **Hosting & CI/CD** | [GitHub Pages](https://pages.github.com/) via GitHub Actions |
 
 ---
 
@@ -45,6 +46,8 @@
 
 ```text
 ai-interview-coach/
+├── .github/workflows/          # Automated GitHub Pages CI/CD workflow
+│   └── deploy.yml
 ├── public/                     # Static assets and favicon
 ├── src/
 │   ├── components/             # React UI components
@@ -72,47 +75,17 @@ ai-interview-coach/
 
 ## 🚀 Quick Start (Local Setup)
 
-### Prerequisites
-- Node.js (v18.0+ recommended)
-- npm or yarn
-
-### Installation
-
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/preyal2/ai-interview-coach.git
-   cd ai-interview-coach
-   ```
-
-2. **Install dependencies**:
-   ```bash
-   npm install
-   ```
-
-3. **Start development server**:
-   ```bash
-   npm run dev
-   ```
-   Open [http://localhost:5173](http://localhost:5173) in your browser.
-
-4. **Build for production**:
-   ```bash
-   npm run build
-   ```
-
----
-
-## 🌐 1-Click Deployment
-
-### Deploy to Netlify
-1. Connect your GitHub repository to [Netlify](https://app.netlify.com/).
-2. Set Build Command: `npm run build`
-3. Set Publish Directory: `dist`
-4. Click **Deploy Site**!
+```bash
+git clone https://github.com/preyal2/ai-interview-coach.git
+cd ai-interview-coach
+npm install
+npm run dev
+```
+Navigate to `http://localhost:5173` to explore.
 
 ---
 
 ## 🌟 Author
 
 - **GitHub**: [@preyal2](https://github.com/preyal2)
-- **Repository**: [preyal2/ai-interview-coach](https://github.com/preyal2/ai-interview-coach)
+- **Live Demo**: [https://preyal2.github.io/ai-interview-coach/](https://preyal2.github.io/ai-interview-coach/)
