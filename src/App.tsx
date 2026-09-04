@@ -38,7 +38,7 @@ export const App: React.FC = () => {
   const handleStartInterview = async (trackId: TrackId, difficulty: DifficultyLevel) => {
     setIsLoadingQuestion(true);
     try {
-      const question = await GeminiService.getQuestion(trackId, difficulty, settings.geminiApiKey);
+      const question = await GeminiService.getQuestion(trackId, difficulty, settings.geminiApiKey, settings.geminiModel);
       setActiveQuestion(question);
       setCurrentView('session');
     } catch (e) {

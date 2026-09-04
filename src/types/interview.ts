@@ -69,11 +69,15 @@ export interface InterviewSessionRecord {
   evaluation: EvaluationScore;
 }
 
+export type GeminiModelVersion = 'gemini-3.8-flash' | 'gemini-3.7-flash' | 'gemini-2.5-flash' | 'gemini-1.5-flash';
+
 export interface UserSettings {
   geminiApiKey: string;
+  geminiModel?: GeminiModelVersion;
   preferredLanguage: ProgrammingLanguage;
   voiceEnabled: boolean;
   autoReadQuestion: boolean;
   theme: 'dark' | 'light';
   difficulty: DifficultyLevel;
 }
+

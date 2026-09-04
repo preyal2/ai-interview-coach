@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { X, Key, Volume2, Globe, Save, Sparkles, Check } from 'lucide-react';
-import { ProgrammingLanguage, UserSettings } from '../types/interview';
+import { ProgrammingLanguage, UserSettings, GeminiModelVersion } from '../types/interview';
 
 interface SettingsModalProps {
   settings: UserSettings;
@@ -10,6 +10,7 @@ interface SettingsModalProps {
 
 export const SettingsModal: React.FC<SettingsModalProps> = ({ settings, onSave, onClose }) => {
   const [apiKey, setApiKey] = useState(settings.geminiApiKey || '');
+  const [geminiModel, setGeminiModel] = useState<GeminiModelVersion>(settings.geminiModel || 'gemini-3.8-flash');
   const [preferredLanguage, setPreferredLanguage] = useState<ProgrammingLanguage>(settings.preferredLanguage);
   const [voiceEnabled, setVoiceEnabled] = useState(settings.voiceEnabled);
   const [autoRead, setAutoRead] = useState(settings.autoReadQuestion);
@@ -20,6 +21,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ settings, onSave, 
     onSave({
       ...settings,
       geminiApiKey: apiKey.trim(),
+      geminiModel,
       preferredLanguage,
       voiceEnabled,
       autoReadQuestion: autoRead
@@ -72,6 +74,26 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ settings, onSave, 
             </div>
             <p style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '4px' }}>
               Add your API key to generate unlimited dynamic AI questions. If left blank, the app uses its built-in intelligent evaluation engine.
+            </p>
+          </div>
+
+          {/* Gemini Model Version Selection */}
+          <div>
+            <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, marginBottom: '6px' }}>
+              Gemini Intelligence Engine / Model
+            </label>
+            <select 
+              value={geminiModel}
+              onChange={(e) => setGeminiModel(e.target.value as GeminiModelVersion)}
+              style={{ width: '100%' }}
+            >
+              <option value="gemini-3.8-flash">⚡ Gemini 3.8 Flash (Latest & Recommended — Ultra-Fast Reasoning)</option>
+              <option value="gemini-3.7-flash">🧠 Gemini 3.7 Flash (Hybrid Code & Logical Analysis)</option>
+              <option value="gemini-2.5-flash">🚀 Gemini 2.5 Flash (Next-Gen Multimodal Speed)</option>
+              <option value="gemini-1.5-flash">📦 Gemini 1.5 Flash (Standard Legacy)</option>
+            </select>
+            <p style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '4px' }}>
+              Powered by Google DeepMind. Features automated multi-tier fallback for 100% evaluation uptime.
             </p>
           </div>
 

@@ -4,10 +4,10 @@
 [![React](https://img.shields.io/badge/React-18.3-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-6.1-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
-[![Gemini API](https://img.shields.io/badge/Google_Gemini-API-8E75FF?style=for-the-badge&logo=google&logoColor=white)](https://ai.google.dev/)
+[![Gemini 3.8](https://img.shields.io/badge/Google_Gemini-3.8_Flash-8E75FF?style=for-the-badge&logo=google&logoColor=white)](https://ai.google.dev/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
-> **InterviewAI** is an intelligent, full-stack mock interview and coding preparation platform designed to help engineers master FAANG and Tier-1 technical interviews. Features multi-domain interview tracks, live code sandbox execution, speech interaction, and granular AI evaluation scorecards.
+> **InterviewAI** is an intelligent mock interview and coding preparation platform designed to help engineers master FAANG and Tier-1 technical interviews. Powered by next-generation **Google Gemini 3.8 Flash**, featuring multi-domain interview tracks, live code sandbox execution, speech interaction, and granular AI evaluation scorecards.
 
 🔗 **Live Application (GitHub Pages)**: [https://preyal2.github.io/ai-interview-coach/](https://preyal2.github.io/ai-interview-coach/)
 
@@ -21,6 +21,7 @@
   - ⚡ **Backend & Distributed Systems**: Concurrency, Caching (Redis), Rate Limiting, Idempotency.
   - 🏛️ **System Design**: High Availability, Sharding, Message Brokers (Kafka), URL Shorteners.
   - 🤝 **Behavioral (STAR Method)**: Incident Response, Leadership, Conflict Resolution.
+- ⚡ **Next-Gen Gemini 3.8 Intelligence Engine**: Dynamic question generation & in-depth code evaluation using Google Gemini 3.8 Flash, with configurable model versions (Gemini 3.8, 3.7, 2.5, 1.5) and automated fallback cascade.
 - 👨‍💻 **Interactive Code Sandbox**: Multi-language code editor (Python, JavaScript, TypeScript, Java, C++) with indentation, line numbers, and live test case verification.
 - 🎙️ **Speech Synthesis & Recognition**: Real-time AI question voice narration and speech-to-text dictation for candidate approach explanations.
 - 📊 **Deep AI Evaluation Engine**: Multi-criteria scoring across Code Quality, Algorithmic Efficiency, Edge Cases, and Communication with estimated Time/Space Complexity.
@@ -35,7 +36,7 @@
 | :--- | :--- |
 | **Frontend Framework** | [React 18](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/) |
 | **Build & Tooling** | [Vite 6](https://vitejs.dev/) |
-| **AI Integration** | [Google Gemini 1.5/2.0 Flash API](https://ai.google.dev/) |
+| **AI Integration** | [Google Gemini 3.8 Flash API](https://ai.google.dev/) (with multi-tier fallback to 3.7/2.5/1.5) |
 | **Icons & UI** | [Lucide React](https://lucide.dev/), Canvas Confetti |
 | **Voice / Audio** | Native Web Speech API (`SpeechSynthesis`, `webkitSpeechRecognition`) |
 | **Hosting & CI/CD** | [GitHub Pages](https://pages.github.com/) via GitHub Actions |

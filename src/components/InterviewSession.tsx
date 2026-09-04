@@ -133,7 +133,8 @@ export const InterviewSession: React.FC<InterviewSessionProps> = ({
         language,
         notes,
         timeSpentSeconds,
-        settings.geminiApiKey
+        settings.geminiApiKey,
+        settings.geminiModel
       );
 
       setEvaluationResult(evaluation);

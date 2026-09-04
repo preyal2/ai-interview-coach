@@ -5,6 +5,7 @@ const SESSIONS_KEY = 'interview_ai_sessions';
 
 const DEFAULT_SETTINGS: UserSettings = {
   geminiApiKey: '',
+  geminiModel: 'gemini-3.8-flash',
   preferredLanguage: 'python',
   voiceEnabled: true,
   autoReadQuestion: false,

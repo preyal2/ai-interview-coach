@@ -1,18 +1,71 @@
-import { EvaluationScore, InterviewQuestion, ProgrammingLanguage, TrackId, DifficultyLevel } from '../types/interview';
+import { EvaluationScore, InterviewQuestion, ProgrammingLanguage, TrackId, DifficultyLevel, GeminiModelVersion } from '../types/interview';
 import { MOCK_QUESTIONS } from '../data/mockQuestions';
 
 export class GeminiService {
+  private static readonly FALLBACK_MODELS: string[] = [
+    'gemini-3.8-flash',
+    'gemini-3.7-flash',
+    'gemini-2.5-flash',
+    'gemini-1.5-flash'
+  ];
+
+  /**
+   * Helper to execute Gemini content generation with multi-tier model fallback
+   */
+  private static async executeGeminiPrompt(
+    prompt: string,
+    apiKey: string,
+    primaryModel: string = 'gemini-3.8-flash'
+  ): Promise<string | null> {
+    const modelsToTry = [
+      primaryModel,
+      ...this.FALLBACK_MODELS.filter(m => m !== primaryModel)
+    ];
+
+    let lastError: Error | null = null;
+
+    for (const model of modelsToTry) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { responseMimeType: 'application/json' }
+          })
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (text) return text;
+        } else {
+          console.warn(`Gemini model ${model} request failed (${response.status} ${response.statusText}), attempting fallback...`);
+          lastError = new Error(`Gemini ${model} error: ${response.statusText}`);
+        }
+      } catch (err) {
+        console.warn(`Error connecting to Gemini model ${model}:`, err);
+        lastError = err as Error;
+      }
+    }
+
+    if (lastError) throw lastError;
+    return null;
+  }
+
   /**
    * Generates or fetches an interview question
    */
   public static async getQuestion(
     track: TrackId,
     difficulty: DifficultyLevel,
-    apiKey?: string
+    apiKey?: string,
+    model: GeminiModelVersion = 'gemini-3.8-flash'
   ): Promise<InterviewQuestion> {
     if (apiKey && apiKey.trim().length > 10) {
       try {
-        const generated = await this.generateQuestionWithGemini(track, difficulty, apiKey);
+        const generated = await this.generateQuestionWithGemini(track, difficulty, apiKey, model);
         if (generated) return generated;
       } catch (e) {
         console.warn('Gemini question generation fallback to local bank:', e);
@@ -33,10 +86,9 @@ export class GeminiService {
   private static async generateQuestionWithGemini(
     track: TrackId,
     difficulty: DifficultyLevel,
-    apiKey: string
+    apiKey: string,
+    model: GeminiModelVersion = 'gemini-3.8-flash'
   ): Promise<InterviewQuestion | null> {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
-
     const prompt = `You are a Principal Software Engineer conducting a technical coding interview.
 Generate a realistic, challenging, high-quality interview question for the track: "${track}" at difficulty level: "${difficulty}".
 
@@ -63,19 +115,7 @@ Return ONLY valid JSON matching this exact structure:
   "evaluationCriteria": ["Optimal Time/Space", "Edge Cases", "Code Readability"]
 }`;
 
-    const response = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { responseMimeType: 'application/json' }
-      })
-    });
-
-    if (!response.ok) throw new Error(`Gemini API error: ${response.statusText}`);
-
-    const data = await response.json();
-    const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+    const text = await this.executeGeminiPrompt(prompt, apiKey, model);
     if (!text) return null;
 
     return JSON.parse(text) as InterviewQuestion;
@@ -90,7 +130,8 @@ Return ONLY valid JSON matching this exact structure:
     language: ProgrammingLanguage,
     candidateNotes: string,
     durationSeconds: number,
-    apiKey?: string
+    apiKey?: string,
+    model: GeminiModelVersion = 'gemini-3.8-flash'
   ): Promise<EvaluationScore> {
     if (apiKey && apiKey.trim().length > 10) {
       try {
@@ -100,7 +141,8 @@ Return ONLY valid JSON matching this exact structure:
           language,
           candidateNotes,
           durationSeconds,
-          apiKey
+          apiKey,
+          model
         );
         if (liveEval) return liveEval;
       } catch (e) {
@@ -118,10 +160,9 @@ Return ONLY valid JSON matching this exact structure:
     language: ProgrammingLanguage,
     notes: string,
     durationSeconds: number,
-    apiKey: string
+    apiKey: string,
+    model: GeminiModelVersion = 'gemini-3.8-flash'
   ): Promise<EvaluationScore | null> {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
-
     const prompt = `You are a Staff Technical Interviewer evaluating a candidate's solution.
 Problem: "${question.title}" (${question.difficulty} difficulty, Track: ${question.track})
 Description: ${question.description}
@@ -154,19 +195,7 @@ Return ONLY valid JSON matching this schema:
   "interviewReadinessSummary": "Strong hire recommendation for senior level rounds."
 }`;
 
-    const response = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { responseMimeType: 'application/json' }
-      })
-    });
-
-    if (!response.ok) throw new Error(`Gemini evaluation error: ${response.statusText}`);
-
-    const data = await response.json();
-    const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+    const text = await this.executeGeminiPrompt(prompt, apiKey, model);
     if (!text) return null;
 
     return JSON.parse(text) as EvaluationScore;
