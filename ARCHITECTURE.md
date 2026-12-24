@@ -17,7 +17,7 @@ graph TD
     D -->|Speech Recognition| F[Voice Dictation Scratchpad]
     D -->|Code & Test Execution| G[Multi-Language Code Sandbox]
     D -->|Submit Code| H[AI Evaluation Engine]
-    H -->|Gemini 1.5/2.0 API / Local Fallback| I[Evaluation Scorecard & Metrics]
+    H -->|Gemini 3.8 Flash API / Local Fallback| I[Evaluation Scorecard & Metrics]
     I -->|Persist Result| J[LocalStorage Session History]
     I -->|Export / Share| K[Markdown & PDF Scorecard]
 ```
@@ -47,7 +47,7 @@ src/
 
 ### 3.1 AI Question Generation & Evaluation Engine (`geminiService.ts`)
 - **Dual Mode Intelligence**:
-  1. **Live Gemini 1.5/2.0 Integration**: When an API key is provided, dynamically constructs prompts adhering to strict JSON schemas for real-time problem variation and contextual code reviews.
+  1. **Live Gemini 3.8 Flash Integration (with 3.7/2.5/1.5 Fallback)**: When an API key is provided, dynamically constructs prompts adhering to strict JSON schemas for real-time problem variation and contextual code reviews.
   2. **Deterministic Heuristic Fallback**: Evaluates algorithmic structures (loop nesting, hash tables, early exits, input sanitization) to compute ratings across 5 key competencies:
      - *Code Quality & Cleanliness*
      - *Algorithmic Efficiency*
